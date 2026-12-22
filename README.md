@@ -1,70 +1,192 @@
-# Getting Started with Create React App
+# Eat-N-Split
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A bill-splitting application built with React that simplifies managing shared expenses between friends. Add friends, split bills, calculate individual expenses, and keep track of outstanding balances.
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+Eat-N-Split is a simple expense management application designed to make sharing costs easier. Whether you are dining with friends, traveling together, or sharing everyday expenses, the application helps you track payments and calculate who owes whom.
 
-### `npm start`
+Users can add friends, record bill details, specify individual expenses, and automatically update balances based on who paid the bill.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The application uses Local Storage to preserve friend information and balances, keeping data available even after refreshing the page.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Features
 
-### `npm test`
+- **Friend Management:** Add friends with custom names and profile pictures.
+- **Friend Selection:** Select and deselect friends to manage individual expenses.
+- **Bill Splitting:** Divide expenses based on each person's share of the bill.
+- **Flexible Payments:** Specify whether you or your friend paid the entire bill.
+- **Automatic Calculations:** Calculate outstanding balances automatically.
+- **Balance Tracking:** Identify who owes money and who should receive it.
+- **Data Persistence:** Automatically save friends and balances using Local Storage.
+- **Interactive Interface:** Update the interface dynamically based on user interactions.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## How It Works
 
-### `npm run build`
+The application calculates balances using three main inputs:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Total bill amount.
+- Your personal expense.
+- Who paid the bill.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Example 1: You Pay the Bill
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Suppose you and a friend go to a restaurant.
 
-### `npm run eject`
+| Description | Amount |
+|---|---:|
+| Total bill | €100 |
+| Your expense | €40 |
+| Friend's expense | €60 |
+| Payment responsibility | You |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Since you paid the entire bill, your friend owes you €60.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Result:** Your balance with that friend increases by €60.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Example 2: Your Friend Pays the Bill
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Using the same expenses, suppose your friend pays the entire bill.
 
-## Learn More
+You owe your friend €40.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Result:** Your balance with that friend decreases by €40.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Understanding Balances
 
-### Code Splitting
+| Balance | Meaning |
+|---|---|
+| Positive (+) | Your friend owes you money. |
+| Negative (-) | You owe your friend money. |
+| Zero (0) | Neither person owes the other anything. |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Technologies Used
 
-### Analyzing the Bundle Size
+| Technology | Purpose |
+|---|---|
+| React | User interface development |
+| JavaScript (ES6+) | Application logic and calculations |
+| CSS3 | Styling and layout |
+| React Hooks | State management and side effects |
+| Local Storage API | Persistent browser storage |
+| HTML5 | Application structure |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## React Concepts Demonstrated
 
-### Making a Progressive Web App
+This project provides practical experience with the following React concepts:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Functional Components
+- Component Composition
+- Props and State
+- `useState`
+- `useEffect`
+- Event Handling
+- Controlled Components
+- Conditional Rendering
+- List Rendering with `map()`
+- Immutable State Updates
+- Lifting State Up
+- Form Handling and Validation
+- Data Persistence with Local Storage
 
-### Advanced Configuration
+## Data Persistence
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Eat-N-Split uses the browser's Local Storage API to preserve the friends list and their balances.
 
-### Deployment
+The application uses:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- `localStorage.getItem()` to retrieve saved information.
+- `localStorage.setItem()` to store updated information.
+- `JSON.parse()` to convert stored JSON into JavaScript objects.
+- `JSON.stringify()` to serialize JavaScript objects before saving.
 
-### `npm run build` fails to minify
+React's `useEffect` synchronizes changes to the friends list with Local Storage.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Data remains available after refreshing the page, but it is stored locally in the current browser and is not synchronized across devices.
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/)
+- npm
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/abtinjsdev/eat-n-split.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd eat-n-split
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+Run the development command configured in your `package.json` scripts.
+
+For example:
+
+```bash
+npm start
+```
+
+The available command depends on your project configuration.
+
+## Project Structure
+
+```text
+eat-n-split/
+├── public/
+├── src/
+├── package.json
+└── README.md
+```
+
+## Current Limitations
+
+- Friend information is stored locally in the browser.
+- There is no user authentication or cloud synchronization.
+- Expenses are currently managed between two people at a time.
+- Individual transaction history is not available.
+- Clearing browser storage removes saved application data.
+
+## Future Improvements
+
+Potential features for future development:
+
+- [ ] Transaction History
+- [ ] Edit and Remove Friends
+- [ ] Group Expense Splitting
+- [ ] Multiple Currency Support
+- [ ] Expense Categories
+- [ ] Payment Settlement Tracking
+- [ ] Expense Reports
+- [ ] Backend Integration
+- [ ] User Authentication
+- [ ] Cloud Data Synchronization
+
+## Author
+
+**Abtin Shahrabadi**
+
+Frontend Developer | JavaScript and React
+
+- GitHub: [@abtinjsdev](https://github.com/abtinjsdev)
+- Repository: [Eat-N-Split](https://github.com/abtinjsdev/eat-n-split)
+
+---
+
+Developed with React and JavaScript.
